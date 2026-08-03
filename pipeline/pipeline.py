@@ -12,6 +12,10 @@ from sagemaker.processing import FrameworkProcessor, ProcessingInput, Processing
 from sagemaker.inputs import TrainingInput
 from sagemaker.tensorflow.processing import TensorFlowProcessor
 from sagemaker.sklearn.processing import SKLearnProcessor
+from sagemaker.processing import ScriptProcessor
+from sagemaker import image_uris
+from sagemaker.processing import ScriptProcessor
+from sagemaker import image_uris
 
 
 ROLE = "arn:aws:iam::759775734379:role/pdm-sagemaker-role"
@@ -46,6 +50,18 @@ step_train = TrainingStep(
 
 # ---- Step 2: Evaluate ----
 
+
+tf_image = image_uris.retrieve(
+    framework="tensorflow",
+    region="ap-south-1",
+    version="2.16",
+    py_version="py310",
+    image_scope="training",
+    instance_type="ml.m5.xlarge",
+)
+
+from sagemaker.sklearn.processing import SKLearnProcessor
+
 eval_processor = SKLearnProcessor(
     framework_version="1.2-1",
     role=ROLE,
@@ -60,15 +76,11 @@ eval_report = PropertyFile(
 step_eval = ProcessingStep(
     name="EvaluateLSTM",
     processor=eval_processor,
-    code="src/evaluation/evaluate_pipeline.py",
+    code="src/evaluation/extract_eval.py",
     inputs=[
         ProcessingInput(
             source=step_train.properties.ModelArtifacts.S3ModelArtifacts,
             destination="/opt/ml/processing/model",
-        ),
-        ProcessingInput(
-            source=f"s3://{BUCKET}/raw/",
-            destination="/opt/ml/processing/data",
         ),
     ],
     outputs=[

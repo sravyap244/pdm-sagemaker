@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 import tensorflow as tf
 from sklearn.metrics import roc_auc_score, f1_score
+import json
 
 SEQ_LEN = 30
 SENSORS = [f"sensor_{i}" for i in range(1, 22)]
@@ -93,6 +94,12 @@ def main():
     print(f"lstm validation-auc:{roc_auc_score(y_val, proba):.5f}")
     print(f"lstm validation-f1:{f1_score(y_val, preds):.5f}")
 
+    eval_report = {"metrics": {
+        "auc": {"value": float(roc_auc_score(y_val, proba))},
+        "f1": {"value": float(f1_score(y_val, preds))},
+    }}
+    with open(os.path.join(args.model_dir, "evaluation.json"), "w") as f:
+        json.dump(eval_report, f)
     os.makedirs(args.model_dir, exist_ok=True)
     model.save(os.path.join(args.model_dir, "lstm_model.keras"))
     print("model saved")
