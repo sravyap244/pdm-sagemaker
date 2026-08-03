@@ -2,6 +2,6 @@ venv/
 data/
 tmp_model/
 model/
-evaluation/
+/evaluation/
 __pycache__/
 *.tar.gz
