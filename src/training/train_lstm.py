@@ -101,7 +101,7 @@ def main():
     with open(os.path.join(args.model_dir, "evaluation.json"), "w") as f:
         json.dump(eval_report, f)
     os.makedirs(args.model_dir, exist_ok=True)
-    model.save(os.path.join(args.model_dir, "lstm_model.keras"))
+    model.export(os.path.join(args.model_dir, "1"))
     print("model saved")
 
 if __name__ == "__main__":

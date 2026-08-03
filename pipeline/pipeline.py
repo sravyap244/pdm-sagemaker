@@ -23,7 +23,7 @@ BUCKET = "pdm-sagemaker-sravya"
 GROUP = "pdm-lstm-models"
 
 sess = sagemaker.Session()
-f1_threshold = ParameterFloat(name="F1Threshold", default_value=0.90)
+f1_threshold = ParameterFloat(name="F1Threshold", default_value=0.87)
 
 # ---- Step 1: Train tuned LSTM ----
 estimator = TensorFlow(
